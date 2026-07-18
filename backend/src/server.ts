@@ -25,6 +25,10 @@ app.get("/health", (req, res) => {
   res.status(200).json({ status: "healthy" });
 });
 
-app.listen(port, () => {
-  console.log(`[AgriSkill Backend] Server is running on port ${port}`);
-});
+if (process.env.NODE_ENV !== "production" || !process.env.VERCEL) {
+  app.listen(port, () => {
+    console.log(`[AgriSkill Backend] Server is running on port ${port}`);
+  });
+}
+
+export default app;
