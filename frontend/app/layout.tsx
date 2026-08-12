@@ -15,8 +15,8 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "HealthyMilk",
-  description: "HealthyMilk - Connect farmers, consumers, and delivery agents for fresh milk ordering, recurring morning subscriptions, and real-time route dispatches.",
+  title: "HealthyMilk 🥛 | Fresh Farm Milk Distribution Platform",
+  description: "Connect farmers, consumers, and delivery agents for unadulterated fresh milk ordering, recurring morning subscriptions, and real-time route dispatches.",
 };
 
 export default function RootLayout({
