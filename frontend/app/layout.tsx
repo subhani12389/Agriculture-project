@@ -15,8 +15,8 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "AgriSkill Academy | Agricultural Training & Certification",
-  description: "Empowering farmers and urban growers with short-term certificate courses: Organic Farming, Drone Technology, Mushroom Cultivation, and Beekeeping.",
+  title: "HealthyMilk 🥛 | Fresh Farm Milk Distribution Platform",
+  description: "Connect farmers, consumers, and delivery agents for unadulterated fresh milk ordering, recurring morning subscriptions, and real-time route dispatches.",
 };
 
 export default function RootLayout({
@@ -45,7 +45,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="min-h-screen flex flex-col font-sans bg-background text-foreground transition-colors duration-300">
+      <body className="min-h-screen flex flex-col font-sans bg-slate-950 text-slate-100 transition-colors duration-300">
         {children}
       </body>
     </html>
