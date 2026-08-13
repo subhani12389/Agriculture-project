@@ -1,52 +1,115 @@
 @import "tailwindcss";
 
-:root {
-  /* Light Mode (Earthy Cream/Parchment Theme) */
-  --background: #fbfaf7;
-  --foreground: #1c1917;
-  --card: #f2efe9;
-  --card-border: #dcd8cf;
-  --primary: #2e5a44;
-  --primary-hover: #203f2f;
-  --secondary: #3e634a;
-  --wheat: #9c6d3e;
-  --clay: #8b4513;
-  --text-muted: #68625d;
+@layer base {
+  :root {
+    --bg-dark: #07070a;
+    --bg-card: rgba(18, 18, 24, 0.75);
+    --gold-primary: #D4AF37;
+    --gold-glow: #FFD700;
+    --crimson-primary: #E50914;
+    --text-primary: #F3F4F6;
+    --text-secondary: #9CA3AF;
+    --border-glass: rgba(212, 175, 55, 0.2);
+  }
+
+  body {
+    background-color: #07070a;
+    color: #F3F4F6;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    overflow-x: hidden;
+  }
 }
 
-.dark {
-  /* Dark Mode (Earthy Loam/Moss Theme - Default) */
-  --background: #1c1917;
-  --foreground: #f5f5f4;
-  --card: #292524;
-  --card-border: #44403c;
-  --primary: #2e5a44;
-  --primary-hover: #244735;
-  --secondary: #84a98c;
-  --wheat: #d4a373;
-  --clay: #a0522d;
-  --text-muted: #a8a29e;
+/* Custom Glassmorphism Utility */
+.glass-card {
+  background: rgba(18, 18, 26, 0.65);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.4);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-card: var(--card);
-  --color-card-border: var(--card-border);
-  --color-primary: var(--primary);
-  --color-primary-hover: var(--primary-hover);
-  --color-secondary: var(--secondary);
-  --color-wheat: var(--wheat);
-  --color-clay: var(--clay);
-  --color-text-muted: var(--text-muted);
-
-  --font-serif: var(--font-fraunces), serif;
-  --font-sans: var(--font-plus-jakarta-sans), sans-serif;
+.glass-card-gold {
+  background: rgba(22, 20, 14, 0.7);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(212, 175, 55, 0.25);
+  box-shadow: 0 8px 32px 0 rgba(212, 175, 55, 0.1);
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-plus-jakarta-sans), sans-serif;
-  min-height: 100vh;
+.glass-card-crimson {
+  background: rgba(26, 14, 16, 0.7);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(229, 9, 20, 0.25);
+  box-shadow: 0 8px 32px 0 rgba(229, 9, 20, 0.15);
+}
+
+/* Gold Gradient Text */
+.text-gold-gradient {
+  background: linear-gradient(135deg, #FFF0B3 0%, #D4AF37 50%, #AA7C11 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-crimson-gradient {
+  background: linear-gradient(135deg, #FF6B6B 0%, #E50914 50%, #800000 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Glowing Accent Buttons */
+.btn-gold {
+  background: linear-gradient(135deg, #D4AF37 0%, #B8860B 100%);
+  color: #000;
+  font-weight: 600;
+  box-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+  transition: all 0.3s ease;
+}
+
+.btn-gold:hover {
+  box-shadow: 0 0 30px rgba(255, 215, 0, 0.6);
+  transform: translateY(-2px);
+}
+
+.btn-crimson {
+  background: linear-gradient(135deg, #E50914 0%, #B20710 100%);
+  color: #FFF;
+  font-weight: 600;
+  box-shadow: 0 0 20px rgba(229, 9, 20, 0.4);
+  transition: all 0.3s ease;
+}
+
+.btn-crimson:hover {
+  box-shadow: 0 0 30px rgba(255, 50, 50, 0.7);
+  transform: translateY(-2px);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #09090D;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #262633;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #D4AF37;
+}
+
+/* Animated Spotlight Pulse */
+@keyframes pulseGlow {
+  0%, 100% { opacity: 0.4; filter: blur(40px); }
+  50% { opacity: 0.7; filter: blur(60px); }
+}
+
+.animate-spotlight {
+  animation: pulseGlow 6s infinite ease-in-out;
 }

@@ -1,22 +1,11 @@
 import type { Metadata } from "next";
-import { Fraunces, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
-
-const fraunces = Fraunces({
-  variable: "--font-fraunces",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const plusJakartaSans = Plus_Jakarta_Sans({
-  variable: "--font-plus-jakarta-sans",
-  subsets: ["latin"],
-  display: "swap",
-});
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
 
 export const metadata: Metadata = {
-  title: "HealthyMilk 🥛 | Fresh Farm Milk Distribution Platform",
-  description: "Connect farmers, consumers, and delivery agents for unadulterated fresh milk ordering, recurring morning subscriptions, and real-time route dispatches.",
+  title: "CinePrime 🎬 | Talent Showcase & Project Recruitment Platform",
+  description: "Connect actors, directors, cinematographers, VFX artists, and film professionals with top-tier film production teams, casting calls, and web series projects.",
 };
 
 export default function RootLayout({
@@ -25,28 +14,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={`${fraunces.variable} ${plusJakartaSans.variable} h-full antialiased dark`}
-    >
-      <head>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
-              try {
-                const theme = localStorage.getItem('theme') || 'dark';
-                if (theme === 'dark') {
-                  document.documentElement.classList.add('dark');
-                } else {
-                  document.documentElement.classList.remove('dark');
-                }
-              } catch (_) {}
-            `,
-          }}
-        />
-      </head>
-      <body className="min-h-screen flex flex-col font-sans bg-slate-950 text-slate-100 transition-colors duration-300">
-        {children}
+    <html lang="en" className="h-full antialiased dark">
+      <body className="min-h-screen flex flex-col bg-[#07070a] text-gray-100 selection:bg-[#D4AF37] selection:text-black">
+        <Navbar />
+        <main className="flex-grow">
+          {children}
+        </main>
+        <Footer />
       </body>
     </html>
   );
